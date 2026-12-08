@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor Placement Optimization: Trade-off Between Detection and Identification</title>
+<meta name="description" content="Project page for the SEMCON 2026 paper and poster on sensor placement along subsea cables, Aalborg University.">
+<meta name="theme-color" content="#082040">
+<style>
+  :root { --navy: #082040; --ink: #16202e; --mute: #5c6878; --line: #d9e0e7; --accent: #f7c83e; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fff; line-height: 1.5; font-size: clamp(15px, 2.1vh + .2vw, 18px); }
+  .page { min-height: 100svh; display: flex; flex-direction: column; }
+  .top { background: var(--navy); color: #fff; font-size: .78em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: .9em 0; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .pic { margin: 0; }
+  .pic img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  .pic figcaption { color: var(--mute); font-size: .8em; margin-top: .5em; text-align: center; }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; gap: clamp(8px, 1.6vh, 16px); }
+    .pic { order: -1; }
+    .pic img { max-height: 21svh; width: auto; max-width: 100%; margin: 0 auto; }
+    .pic figcaption { display: none; }
+    main { justify-content: flex-start !important; padding-top: 10px !important; }
+    h1 { font-size: clamp(24px, 3.9vh + 1vw, 34px) !important; }
+    .text { display: flex; flex-direction: column; }
+    .links { order: 3; } .abstract { order: 4; } .status { order: 5; }
+  }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 4vh, 56px) 0; }
+  .topic { color: var(--mute); font-size: 1.05em; margin: 0 0 .25em; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 700; color: var(--navy);
+       font-size: clamp(26px, 5.2vh + 1vw, 46px); line-height: 1.12; margin: 0; letter-spacing: -.005em; text-wrap: balance; }
+  .rule { width: 72px; height: 4px; background: var(--accent); margin: clamp(14px, 2.6vh, 26px) 0; }
+  .authors { font-weight: 600; margin: 0; text-wrap: pretty; }
+  .aff { color: var(--mute); margin: .2em 0 0; font-size: .95em; }
+  .abstract { margin: clamp(14px, 2.6vh, 26px) 0 0; max-width: 62ch; text-wrap: pretty; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(16px, 3vh, 30px) 0 0; }
+  .links a { display: inline-flex; align-items: center; gap: .55em; text-decoration: none; font-weight: 700; font-size: .98em;
+             padding: .72em 1.25em; border-radius: 6px; border: 2px solid var(--navy); color: var(--navy); }
+  .links a.main { background: var(--navy); color: #fff; }
+  .links a:hover { background: var(--navy); color: #fff; }
+  .links a.main:hover { background: #0e3263; border-color: #0e3263; }
+  .links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .links svg { width: 1.15em; height: 1.15em; }
+  .status { margin: clamp(16px, 3vh, 30px) 0 0; padding-top: clamp(10px, 1.8vh, 16px); border-top: 1px solid var(--line); font-size: .92em; color: var(--mute); }
+  .status b { color: var(--ink); }
+  footer { border-top: 1px solid var(--line); color: var(--mute); font-size: .8em; padding: .9em 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top"><div class="wrap">SEMCON 2026 &nbsp;·&nbsp; Mathematical Engineering &nbsp;·&nbsp; Aalborg University</div></div>
+
+  <main>
+    <div class="wrap cols">
+     <div class="text">
+      <p class="topic">Sensor Placement Optimization</p>
+      <h1>Trade-off Between Detection and Identification</h1>
+      <div class="rule"></div>
+
+      <p class="authors">Paola Polanco, Adam Waldemar Tallinger, Asger Stahl Olsen, Mikkel Heide Hansen and Tobias Sehested Jagd</p>
+      <p class="aff">7th semester, Mathematical Engineering, Aalborg University</p>
+
+      <p class="abstract">Underwater sensors along a subsea cable can register passing vessels independently of AIS. We study where to place a limited number of sensors, and how the placement trades off detecting vessel passages against identifying their trajectories, using AIS data from the Kattegat.</p>
+
+      <div class="links">
+        <a class="main" href="https://github.com/paolaplc/sensor-placement-tradeoff">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code and data
+        </a>
+        <!-- To add the paper or the poster later: put the PDF in this docs folder and remove the comment marks around the line.
+        <a href="paper.pdf">Paper (PDF)</a>
+        <a href="poster.pdf">Poster (PDF)</a>
+        -->
+      </div>
+
+      <!-- STATUS: this is the line to change when something happens, for example when the paper is published. -->
+      <p class="status"><b>Status.</b> Presented as a paper and a poster at SEMCON 2026, Aalborg University, December 2026.</p>
+     </div>
+     <figure class="pic">
+       <img src="overview.jpg" width="1475" height="810" alt="A block of sea with vessels in two crossing shipping lanes above a subsea cable, and hydrophones on the seabed.">
+       <figcaption>Vessels in two crossing lanes pass over a subsea cable, with hydrophones on the seabed.</figcaption>
+     </figure>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Last updated December 2026.</div></footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Raw input data (too large for GitHub, see README)
+aisdk-*.csv
+aisdk-*.zip
+D5_2024.tif
+
+# Results: written again by run_all.sh (the fitted traffic model is kept, see README)
+trajectory_space/*
+!trajectory_space/lgcp/
+trajectory_space/lgcp/*
+!trajectory_space/lgcp/lgcp_intensity_grid.csv
+data_cleaning/
+holdout/data_cleaning/
+holdout/trajectory_space/
+holdout/evaluation/
+trajectory_fitting/*
+!trajectory_fitting/fitted_linear_trajectories.csv
+holdout/trajectory_fitting/*
+!holdout/trajectory_fitting/fitted_linear_trajectories.csv
+**/model.rds
+Rplots.pdf
+
+# Python, editors, macOS
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/

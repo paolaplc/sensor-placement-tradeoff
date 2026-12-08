@@ -14,7 +14,17 @@
          color: var(--ink); background: #fff; line-height: 1.5; font-size: clamp(15px, 1.9vh + .25vw, 19px); }
   .page { min-height: 100svh; display: flex; flex-direction: column; }
   .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(22px, 4vw, 56px); }
-  .top { height: 10px; background: var(--navy); border-bottom: 3px solid var(--accent); }
+  .top { background: var(--navy); color: #fff; border-bottom: 3px solid var(--accent); font-size: .86em; }
+  .top .wrap { display: flex; align-items: center; gap: .55em; min-height: 3.1em; }
+  .top a { color: #dbe7f3; text-decoration: none; font-weight: 600; padding: .35em .1em; border-radius: 4px; white-space: nowrap; }
+  .top a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .top a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .top .home { display: inline-flex; align-items: center; gap: .5em; color: #fff; font-weight: 700; }
+  .top .home svg { width: 1.45em; height: 1.45em; }
+  .top .sep { color: #7f93ad; }
+  .top .grow { flex: 1; }
+  .top .item { font-weight: 500; }
+  @media (max-width: 520px) { .top .item { display: none; } .top { font-size: .8em; } }
   main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 4vh, 56px) 0; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
   .topic { color: var(--mute); font-size: 1.05em; letter-spacing: .01em; margin: 0 0 .3em; }
@@ -52,7 +62,16 @@
 <body>
 <div class="page">
 
-  <div class="top" aria-hidden="true"></div>
+  <nav class="top" aria-label="GitHub">
+    <div class="wrap">
+      <a class="home" href="https://github.com/paolaplc"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>paolaplc</span></a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://github.com/paolaplc/sensor-placement-tradeoff">sensor-placement-tradeoff</a>
+      <span class="grow"></span>
+      <!-- To add a menu item: copy the next line and change the address and the word. -->
+      <a class="item" href="https://github.com/paolaplc/sensor-placement-tradeoff#readme">README</a>
+    </div>
+  </nav>
 
   <main>
     <div class="wrap cols">
@@ -61,7 +80,7 @@
       <h1>Trade-off Between Detection and Identification</h1>
       <div class="rule"></div>
 
-      <p class="authors">Paola Polanco, Adam Waldemar Tallinger, Asger Stahl Olsen, Mikkel Heide Hansen and Tobias Sehested Jagd</p>
+      <p class="authors">Paola Polanco, Mikkel Heide Hansen, Tobias Sehested Jagd, Asger Stahl Olsen and Adam Waldemar Tallinger</p>
       <p class="aff">7th semester, Mathematical Engineering, Aalborg University</p>
 
       <p class="abstract">Underwater sensors along a subsea cable can register passing vessels independently of AIS. We study where to place a limited number of sensors, and how the placement trades off detecting vessel passages against identifying their trajectories, using AIS data from the Kattegat.</p>

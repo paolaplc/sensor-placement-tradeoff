@@ -84,7 +84,9 @@ To run steps 1 and 2, download the three raw files into this folder and use `bas
 
 ## Authors
 
-Adam Waldemar Tallinger, Asger Stahl Olsen, Mikkel Heide Hansen, Paola Polanco and Tobias Sehested Jagd.
+Paola Polanco, Mikkel Heide Hansen, Tobias Sehested Jagd, Asger Stahl Olsen and Adam Waldemar Tallinger.
 7th semester, Mathematical Engineering, Aalborg University.
+
+Supervisors: J. Eduardo Vera-Valdés, Jesper Liniger and Tanja Kortsen Bugajski.
 
 The detection placement follows M. Kim, D. J. Stilwell, H. Yetkin and J. Jimenez, "Near-optimal sensor placement for detecting stochastic target trajectories in barrier coverage systems", IEEE SysCon, 2025.

@@ -56,15 +56,17 @@
   /* desktop: the whole page fits one screen, nothing to scroll */
   @media (min-width: 861px) and (min-height: 600px) { html, body { overflow: hidden; } .page { height: 100svh; } main { min-height: 0; padding: 2vh 0; } }
   @media (max-width: 860px) {
-    .cols { grid-template-columns: 1fr; gap: clamp(10px, 1.8vh, 18px); }
-    .pic { order: -1; }
+    /* phone: headline first, then the animation, then the rest */
+    .cols { grid-template-columns: 1fr; gap: 0; }
+    .text { display: contents; }
+    .topic { order: 1; } h1 { order: 2; } .rule { order: 3; }
+    .pic { order: 4; margin-bottom: 1.1em; }
+    .authors { order: 5; } .aff { order: 6; } .links { order: 7; } .abstract { order: 8; } .status { order: 9; }
     .pic img { max-height: 21svh; width: auto; max-width: 100%; margin: 0 auto; }
     .pic svg { max-height: 32svh; }
     .pic figcaption { margin-top: .2em; }
-    main { justify-content: flex-start; padding-top: 12px; }
+    main { justify-content: flex-start; padding-top: 18px; }
     h1 { font-size: clamp(24px, 3.9vh + 1vw, 34px); }
-    .text { display: flex; flex-direction: column; }
-    .links { order: 3; } .abstract { order: 4; } .status { order: 5; }
   }
 </style>
 </head>

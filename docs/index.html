@@ -154,9 +154,9 @@
   var LINES = [[11.0,-3.89],[11.0,-4.3],[11.7,-2.71],[14.0,-6.29],[145.0,-9.87],[11.3,-3.48],[9.5,-3.59],[12.6,-4.07],[57.9,3.55],[15.1,-6.39],[12.2,-3.07],[11.6,-4.61],[57.2,5.32],[11.5,-4.11],[11.5,-3.99],[51.2,7.11],[13.2,-6.55],[16.3,-7.8],[174.1,9.33],[15.3,-7.22],[57.7,2.85],[12.7,-4.19],[131.3,-0.31],[14.9,-7.9],[55.9,3.97],[9.7,-6.32],[12.2,-4.35],[13.5,-2.69],[17.5,-7.78],[15.1,-4.77],[55.7,4.08],[13.6,-3.61],[15.4,-8.12],[11.8,-4.13],[12.0,-3.8],[16.4,-8.06],[13.7,-6.02],[57.3,4.09],[11.8,-4.17],[59.9,4.71],[54.0,6.67],[11.6,-3.5],[15.0,-6.97],[57.4,3.6],[10.5,-4.47],[54.1,4.02],[15.1,-7.16],[14.7,-6.02],[13.7,-1.03],[12.3,-5.68],[54.4,4.5],[15.3,-8.2],[10.0,-3.74],[55.1,4.88],[9.3,-3.33],[58.6,3.4],[10.6,-3.77],[61.8,3.46],[13.8,-5.63],[10.7,-3.52],[13.1,-3.15],[12.0,-4.03],[14.9,-6.84],[12.1,-4.23],[11.1,-3.82],[12.3,-3.03],[12.4,-3.24],[53.5,6.64],[12.8,-5.85],[16.5,-7.54],[14.1,-6.66],[10.5,-4.13],[14.8,-7.2],[10.8,-4.16],[12.7,-4.12],[1.0,-9.7],[11.4,-3.66],[53.6,5.07],[13.4,-2.77],[13.4,-6.18]];
   var MODES = {
     identify: {sensors: [[6, 1], [-4, .5], [-6.5, -2], [-2.5, -7.5], [-5, -8.5]],
-               caption: "Placement for detection and identification (η = 0.2): no sensor where the lanes cross. In the paper it detects 73% of the passages, with an offset error of 0.70 km."},
+               caption: "Placement for detection and identification: no sensor where the lanes cross."},
     detect:   {sensors: [[-5.5, 8], [-5.5, -6], [-2.5, -9], [9.5, -1], [-9, 3]],
-               caption: "Placement for detection only: sensor 1 sits where the two lanes cross and hears both. In the paper it detects 80% of the passages, with an offset error of 1.60 km."}
+               caption: "Placement for detection only: sensor 1 sits where the two lanes cross and hears both."}
   };
   function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
   function screen(u, v, f) { return [3.5*u - 2.2*v + 480, 0.9*u + 1.36*v + f]; }      // same matrix as the two planes

@@ -5,66 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sensor Placement Optimization: Trade-off Between Detection and Identification</title>
 <meta name="description" content="Project page for the SEMCON 2026 paper and poster on sensor placement along subsea cables, Aalborg University.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#082040">
 <style>
-  :root { --bg: #ffffff; --ink: #0b1b2e; --mute: #5c6878; --line: rgba(11, 27, 46, .14);
-          --cyan: #007696; --amber: #e9b320;
-          --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  :root { --navy: #082040; --ink: #16202e; --mute: #5c6878; --line: #d9e0e7; --accent: #f7c83e; --wash: #f2f7fa; }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body { margin: 0; font-family: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         color: var(--ink); background: var(--bg); line-height: 1.55; font-size: clamp(15px, 1.9vh + .25vw, 19px); }
-  .page { min-height: 100svh; display: flex; flex-direction: column;
-          background: radial-gradient(70% 60% at 76% 42%, #eef6fa 0%, #fff 70%); }
+         color: var(--ink); background: #fff; line-height: 1.5; font-size: clamp(15px, 1.9vh + .25vw, 19px); }
+  .page { min-height: 100svh; display: flex; flex-direction: column; }
   .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(22px, 4vw, 56px); }
-  .label { font-family: var(--mono); font-size: .72em; letter-spacing: .16em; text-transform: uppercase; }
-  .top { border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .74em; letter-spacing: .06em; }
-  .top .wrap { display: flex; align-items: center; gap: .7em; min-height: 3.6em; }
-  .top a { color: var(--mute); text-decoration: none; padding: .35em .1em; border-radius: 3px; white-space: nowrap; transition: color .15s; }
-  .top a:hover { color: var(--cyan); }
-  .top a:focus-visible, .links a:focus-visible { outline: 1px solid var(--cyan); outline-offset: 4px; }
-  .top .home { display: inline-flex; align-items: center; gap: .6em; color: var(--ink); }
-  .top .home svg { width: 1.5em; height: 1.5em; }
-  .top .sep { color: #a9b4c0; }
+  .top { background: var(--navy); color: #fff; border-bottom: 3px solid var(--accent); font-size: .86em; }
+  .top .wrap { display: flex; align-items: center; gap: .55em; min-height: 3.1em; }
+  .top a { color: #dbe7f3; text-decoration: none; font-weight: 600; padding: .35em .1em; border-radius: 4px; white-space: nowrap; }
+  .top a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .top a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .top .home { display: inline-flex; align-items: center; gap: .5em; color: #fff; font-weight: 700; }
+  .top .home svg { width: 1.45em; height: 1.45em; }
+  .top .sep { color: #7f93ad; }
   .top .grow { flex: 1; }
-  .top .item { text-transform: uppercase; letter-spacing: .16em; }
-  @media (max-width: 520px) { .top .item { display: none; } }
+  .top .item { font-weight: 500; }
+  @media (max-width: 520px) { .top .item { display: none; } .top { font-size: .8em; } }
   main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 4vh, 56px) 0; }
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-  .topic { color: var(--cyan); margin: 0 0 1.1em; }
-  h1 { font-weight: 600; color: var(--ink); font-size: clamp(28px, 4.2vh + 1.2vw, 52px); line-height: 1.08; margin: 0;
-       letter-spacing: -.02em; text-wrap: balance; }
-  .rule { width: 56px; height: 2px; background: var(--amber); margin: clamp(16px, 2.8vh, 28px) 0; }
-  .authors { font-weight: 500; margin: 0; text-wrap: pretty; }
-  .aff { color: var(--mute); margin: .3em 0 0; font-size: .9em; }
-  .abstract { margin: clamp(14px, 2.6vh, 26px) 0 0; max-width: 56ch; color: #2c3a4b; text-wrap: pretty; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; margin: clamp(18px, 3.2vh, 32px) 0 0; }
-  .links a { display: inline-flex; align-items: center; gap: .8em; text-decoration: none; font-family: var(--mono); font-size: .76em;
-             letter-spacing: .14em; text-transform: uppercase; padding: 1em 1.5em; border-radius: 2px; border: 1px solid var(--line);
-             color: var(--ink); transition: border-color .15s, color .15s, background .15s; }
-  .links a.main { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .links a:hover { background: var(--cyan); border-color: var(--cyan); color: #fff; }
-  .links svg { width: 1.3em; height: 1.3em; }
-  .links .arrow { transition: transform .15s; } .links a:hover .arrow { transform: translateX(4px); }
-  .status { margin: clamp(18px, 3.2vh, 32px) 0 0; padding-top: clamp(12px, 2vh, 18px); border-top: 1px solid var(--line);
-            font-size: .86em; color: var(--mute); max-width: 56ch; }
-  .status b { font-family: var(--mono); font-weight: 400; font-size: .84em; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-right: .8em; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .topic { color: var(--mute); font-size: 1.05em; letter-spacing: .01em; margin: 0 0 .3em; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 700; color: var(--navy);
+       font-size: clamp(28px, 4.6vh + 1.2vw, 54px); line-height: 1.1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .rule { width: 72px; height: 4px; background: var(--accent); margin: clamp(14px, 2.6vh, 26px) 0; }
+  .authors { font-weight: 600; margin: 0; text-wrap: pretty; }
+  .aff { color: var(--mute); margin: .25em 0 0; font-size: .93em; }
+  .abstract { margin: clamp(14px, 2.6vh, 26px) 0 0; max-width: 58ch; text-wrap: pretty; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(16px, 3vh, 30px) 0 0; }
+  .links a { display: inline-flex; align-items: center; gap: .6em; text-decoration: none; font-weight: 700; font-size: .98em;
+             padding: .78em 1.4em; border-radius: 8px; border: 2px solid var(--navy); color: var(--navy); transition: background .15s, transform .15s; }
+  .links a.main { background: var(--navy); color: #fff; }
+  .links a:hover { background: #0e3263; border-color: #0e3263; color: #fff; transform: translateY(-1px); }
+  .links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .links svg { width: 1.15em; height: 1.15em; }
+  .status { margin: clamp(16px, 3vh, 30px) 0 0; padding-top: clamp(10px, 1.8vh, 16px); border-top: 1px solid var(--line); font-size: .9em; color: var(--mute); max-width: 58ch; }
+  .status b { color: var(--ink); }
   .pic { margin: 0; }
-  .pic img { display: block; width: 100%; height: auto; }
+  .pic img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
   .pic svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .pic figcaption { color: var(--mute); font-size: .76em; margin-top: .4em; text-align: center; }
-  footer { border-top: 1px solid var(--line); color: #8793a1; font-family: var(--mono); font-size: .68em; letter-spacing: .14em;
-           text-transform: uppercase; padding: 1.2em 0; }
+  .modes { display: flex; justify-content: center; gap: 8px; margin-bottom: .4em; }
+  .modes button { font: inherit; font-size: .8em; font-weight: 600; padding: .45em 1.1em; border-radius: 999px; border: 1.5px solid var(--navy);
+                  background: #fff; color: var(--navy); cursor: pointer; transition: background .15s, color .15s; }
+  .modes button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .modes button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .pic figcaption { color: var(--mute); font-size: .78em; margin-top: .7em; text-align: center; min-height: 3em; text-wrap: pretty; }
+  footer { background: var(--wash); border-top: 1px solid var(--line); color: var(--mute); font-size: .78em; padding: 1em 0; }
   /* desktop: the whole page fits one screen, nothing to scroll */
   @media (min-width: 861px) and (min-height: 600px) { html, body { overflow: hidden; } .page { height: 100svh; } main { min-height: 0; padding: 2vh 0; } }
   @media (max-width: 860px) {
     .cols { grid-template-columns: 1fr; gap: clamp(10px, 1.8vh, 18px); }
     .pic { order: -1; }
-    .pic svg { max-height: 27svh; }
-    .pic figcaption { display: none; }
+    .pic img { max-height: 21svh; width: auto; max-width: 100%; margin: 0 auto; }
+    .pic svg { max-height: 32svh; }
+    .pic figcaption { margin-top: .2em; }
     main { justify-content: flex-start; padding-top: 12px; }
     h1 { font-size: clamp(24px, 3.9vh + 1vw, 34px); }
-    .topic { margin-bottom: .7em; }
     .text { display: flex; flex-direction: column; }
     .links { order: 3; } .abstract { order: 4; } .status { order: 5; }
   }
@@ -87,7 +85,7 @@
   <main>
     <div class="wrap cols">
      <div class="text">
-      <p class="topic label">Sensor Placement Optimization</p>
+      <p class="topic">Sensor Placement Optimization</p>
       <h1>Trade-off Between Detection and Identification</h1>
       <div class="rule"></div>
 
@@ -99,7 +97,7 @@
       <div class="links">
         <a class="main" href="https://github.com/paolaplc/sensor-placement-tradeoff">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          Code and data <span class="arrow" aria-hidden="true">&rarr;</span>
+          Code and data
         </a>
         <!-- To add the paper or the poster later: put the PDF in this docs folder and remove the comment marks around the line.
         <a href="paper.pdf">Paper (PDF)</a>
@@ -108,38 +106,37 @@
       </div>
 
       <!-- STATUS: this is the line to change when something happens, for example when the paper is published. -->
-      <p class="status"><b>Status</b> Presented as a paper and a poster at SEMCON 2026, Aalborg University, December 2026.</p>
+      <p class="status"><b>Status.</b> Presented as a paper and a poster at SEMCON 2026, Aalborg University, December 2026.</p>
      </div>
      <figure class="pic">
-       <svg id="scene" viewBox="0 0 960 560" role="img" aria-label="Animation: vessels sail along two crossing shipping lanes above a subsea cable. Hydrophones on the seabed light up when a vessel is within range, and the track of a detected vessel changes colour.">
+       <div class="modes" role="group" aria-label="Sensor placement">
+         <button type="button" data-mode="identify" aria-pressed="true">Detect + identify</button>
+         <button type="button" data-mode="detect" aria-pressed="false">Detect only</button>
+       </div>
+       <svg id="scene" viewBox="0 0 960 600" role="img" aria-label="Animation of the paper's setup: vessels follow the 80 fitted trajectories across a disc of radius 10 km around a subsea cable. Five hydrophones on the seabed light up when they detect a vessel, and a grid records which hydrophones detected each passage.">
          <defs>
-           <clipPath id="sq"><rect x="-100" y="-100" width="200" height="200"/></clipPath>
+           <clipPath id="disc"><circle r="100"/></clipPath>
            <linearGradient id="surf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c9fb2" stop-opacity=".20"/><stop offset="1" stop-color="#2c9fb2" stop-opacity=".07"/></linearGradient>
          </defs>
-         <!-- seabed: grid, cable. Map coordinates run from -100 to 100 in both directions. -->
-         <g transform="matrix(2.7 .7 -1.7 1.05 480 285)">
-           <rect x="-100" y="-100" width="200" height="200" fill="#f1f5f8"/>
-           <path d="M-75,-100V100M-50,-100V100M-25,-100V100M0,-100V100M25,-100V100M50,-100V100M75,-100V100M-100,-75H100M-100,-50H100M-100,-25H100M-100,0H100M-100,25H100M-100,50H100M-100,75H100"
-                 stroke="#0b1b2e" stroke-opacity=".09" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/>
-           <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="#0b1b2e" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke"/>
-           <path d="M-100,78 C-55,60 -40,10 -5,-8 S60,-40 100,-66" fill="none" stroke="#d66012" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+         <!-- seabed: the disc of radius 10 km, with the cable along the x-axis. Map units: 10 per km. -->
+         <g transform="matrix(3.5 .9 -2.2 1.36 480 280)">
+           <circle r="100" fill="#f1f5f8"/>
+           <g clip-path="url(#disc)"><path d="M-75,-100V100M-50,-100V100M-25,-100V100M0,-100V100M25,-100V100M50,-100V100M75,-100V100M-100,-75H100M-100,-50H100M-100,-25H100M-100,25H100M-100,50H100M-100,75H100"
+                 stroke="#0b1b2e" stroke-opacity=".08" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></g>
+           <circle r="100" fill="none" stroke="#0b1b2e" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke"/>
+           <line x1="-100" y1="0" x2="100" y2="0" stroke="#d66012" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
          </g>
          <g id="stems"></g>
-         <!-- sea surface: lanes, detection ranges, vessels and their tracks -->
-         <g transform="matrix(2.7 .7 -1.7 1.05 480 195)">
-           <rect x="-100" y="-100" width="200" height="200" fill="url(#surf)"/>
-           <g clip-path="url(#sq)">
-             <line x1="-100" y1="-22" x2="100" y2="8" stroke="#007696" stroke-opacity=".09" stroke-width="15"/>
-             <line x1="28" y1="-100" x2="-8" y2="100" stroke="#007696" stroke-opacity=".09" stroke-width="15"/>
-             <g id="ranges"></g><g id="trails"></g><g id="pings"></g><g id="ships"></g>
-           </g>
-           <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="#007696" stroke-opacity=".6" stroke-width="1" vector-effect="non-scaling-stroke"/>
-           <path d="M-100,-88V-100H-88M88,-100H100V-88M100,88V100H88M-88,100H-100V88" fill="none" stroke="#007696" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+         <!-- sea surface: the fitted trajectories, detection ranges, vessels and their tracks -->
+         <g transform="matrix(3.5 .9 -2.2 1.36 480 190)">
+           <circle r="100" fill="url(#surf)"/>
+           <g clip-path="url(#disc)"><g id="lanes"></g><g id="ranges"></g><g id="trails"></g><g id="pings"></g><g id="ships"></g></g>
+           <circle r="100" fill="none" stroke="#007696" stroke-opacity=".7" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
          </g>
          <g id="labels" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="15" letter-spacing="2.2"></g>
        </svg>
        <noscript><img src="overview.jpg" width="1456" height="801" alt="A block of sea with vessels in two crossing shipping lanes above a subsea cable, and hydrophones on the seabed."></noscript>
-       <figcaption>Vessels in two crossing lanes pass over a subsea cable. A hydrophone on the seabed lights up when a vessel is within its range.</figcaption>
+       <figcaption id="cap"></figcaption>
      </figure>
     </div>
   </main>
@@ -148,82 +145,120 @@
 
 </div>
 <script>
-/* Animated overview: vessels follow straight tracks on the surface, hydrophones on the seabed react when a vessel is in range. */
+/* Animated overview of the paper's setup. Vessels follow the 80 fitted trajectories; each hydrophone detects a passage
+   with probability 0.95*exp(-d^2/0.9), d = closest distance in km, as in the paper. Sensor positions are the two placements of the paper. */
 (function () {
   var svg = document.getElementById("scene"); if (!svg) return;
-  var NS = "http://www.w3.org/2000/svg", CYAN = "#007696", PALE = "#0b1b2e", TOP = 195, BED = 285;
+  var NS = "http://www.w3.org/2000/svg", CYAN = "#007696", NAVY = "#082040", TOP = 190, BED = 280;
+  // fitted trajectories of 18 September: [alpha in degrees, offset p in km]
+  var LINES = [[11.0,-3.89],[11.0,-4.3],[11.7,-2.71],[14.0,-6.29],[145.0,-9.87],[11.3,-3.48],[9.5,-3.59],[12.6,-4.07],[57.9,3.55],[15.1,-6.39],[12.2,-3.07],[11.6,-4.61],[57.2,5.32],[11.5,-4.11],[11.5,-3.99],[51.2,7.11],[13.2,-6.55],[16.3,-7.8],[174.1,9.33],[15.3,-7.22],[57.7,2.85],[12.7,-4.19],[131.3,-0.31],[14.9,-7.9],[55.9,3.97],[9.7,-6.32],[12.2,-4.35],[13.5,-2.69],[17.5,-7.78],[15.1,-4.77],[55.7,4.08],[13.6,-3.61],[15.4,-8.12],[11.8,-4.13],[12.0,-3.8],[16.4,-8.06],[13.7,-6.02],[57.3,4.09],[11.8,-4.17],[59.9,4.71],[54.0,6.67],[11.6,-3.5],[15.0,-6.97],[57.4,3.6],[10.5,-4.47],[54.1,4.02],[15.1,-7.16],[14.7,-6.02],[13.7,-1.03],[12.3,-5.68],[54.4,4.5],[15.3,-8.2],[10.0,-3.74],[55.1,4.88],[9.3,-3.33],[58.6,3.4],[10.6,-3.77],[61.8,3.46],[13.8,-5.63],[10.7,-3.52],[13.1,-3.15],[12.0,-4.03],[14.9,-6.84],[12.1,-4.23],[11.1,-3.82],[12.3,-3.03],[12.4,-3.24],[53.5,6.64],[12.8,-5.85],[16.5,-7.54],[14.1,-6.66],[10.5,-4.13],[14.8,-7.2],[10.8,-4.16],[12.7,-4.12],[1.0,-9.7],[11.4,-3.66],[53.6,5.07],[13.4,-2.77],[13.4,-6.18]];
+  var MODES = {
+    identify: {sensors: [[6, 1], [-4, .5], [-6.5, -2], [-2.5, -7.5], [-5, -8.5]],
+               caption: "Placement for detection and identification (η = 0.2): no sensor where the lanes cross. In the paper it detects 73 of 100 passages, with an offset error of 0.70 km."},
+    detect:   {sensors: [[-5.5, 8], [-5.5, -6], [-2.5, -9], [9.5, -1], [-9, 3]],
+               caption: "Placement for detection only: sensor 1 sits where the two lanes cross and hears both. In the paper it detects 80 of 100 passages, with an offset error of 1.60 km."}
+  };
   function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
-  function screen(u, v, f) { return [2.7*u - 1.7*v + 480, 0.7*u + 1.05*v + f]; }      // same matrix as the two planes
+  function screen(u, v, f) { return [3.5*u - 2.2*v + 480, 0.9*u + 1.36*v + f]; }      // same matrix as the two planes
   function q(id) { return svg.querySelector(id); }
-  var ranges = q("#ranges"), trails = q("#trails"), pings = q("#pings"), shipsG = q("#ships"), labels = q("#labels"), stems = q("#stems");
+  function clear(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+  function pad(n) { return ("000" + n).slice(-3); }
+  var lanes = q("#lanes"), ranges = q("#ranges"), trails = q("#trails"), pings = q("#pings"), shipsG = q("#ships"),
+      labels = q("#labels"), stems = q("#stems"), cap = document.getElementById("cap");
+  var tags = el("g", {}, labels);
 
-  // hydrophones: position on the map and detection range
-  var R = 17, sensors = [[-55, -15], [62, 3], [21, -60], [-3, 58], [-45, 50]].map(function (c) {
-    var a = screen(c[0], c[1], BED), b = screen(c[0], c[1], TOP);
-    var stem = el("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: CYAN, "stroke-opacity": .3, "stroke-width": 1, "stroke-dasharray": "2 4"}, stems);
-    el("circle", {cx: a[0], cy: a[1], r: 3.2, fill: CYAN}, stems);
-    var ring = el("circle", {cx: c[0], cy: c[1], r: R, fill: CYAN, "fill-opacity": 0, stroke: CYAN, "stroke-opacity": .45,
-                             "stroke-width": 1, "vector-effect": "non-scaling-stroke"}, ranges);
-    return {u: c[0], v: c[1], ring: ring, stem: stem, glow: 0, on: false};
-  });
+  // map coordinates: 10 units per km, north is up, so v = -y
+  function chord(line) {
+    var a = line[0]*Math.PI/180, p = line[1], h = Math.sqrt(100 - p*p), nx = Math.cos(a), ny = Math.sin(a), dx = Math.sin(a), dy = -Math.cos(a);
+    return {x0: p*nx - h*dx, y0: p*ny - h*dy, dx: dx, dy: dy, len: 2*h};
+  }
+  LINES.forEach(function (l) { var c = chord(l);                                           // all trajectories, faintly, as in the paper's figures
+    el("line", {x1: 10*c.x0, y1: -10*c.y0, x2: 10*(c.x0 + c.len*c.dx), y2: -10*(c.y0 + c.len*c.dy), stroke: NAVY, "stroke-opacity": .1, "stroke-width": 1, "vector-effect": "non-scaling-stroke"}, lanes); });
 
-  // labels and the running count
+  // fixed labels and the detection pattern grid: one row per passage, one column per hydrophone
   function label(text, colour, at, to, anchor) {
     el("polyline", {points: to.join(",") + " " + at.join(",") + " " + (at[0] + (anchor === "end" ? -26 : 26)) + "," + at[1], fill: "none", stroke: colour, "stroke-opacity": .7, "stroke-width": 1}, labels);
     el("text", {x: at[0] + (anchor === "end" ? -34 : 34), y: at[1] + 5, fill: colour, "text-anchor": anchor}, labels).textContent = text;
   }
-  label("HYDROPHONE", CYAN, [205, 470], screen(-45, 50, BED), "end");
-  label("SUBSEA CABLE", "#d66012", [752, 452], screen(60, -43, BED), "start");
-  var readout = el("text", {x: 480, y: 540, fill: "#5c6878", "text-anchor": "middle", "font-size": 14}, labels);
-  var total = 0, found = 0;
-  function pad(n) { return ("000" + n).slice(-3); }
-
-  // traffic: two lanes and an occasional vessel outside them
-  var routes = [{a: [-100, -22], b: [100, 8], every: 5.5, spread: 5, next: 0},
-                {a: [28, -100], b: [-8, 100], every: 7.0, spread: 5, next: 2},
-                {a: [-100, 35], b: [100, 75], every: 19, spread: 2, next: 6}];
-  var ships = [], fading = [], pingList = [];
-  function spawn(r) {
-    var du = r.b[0] - r.a[0], dv = r.b[1] - r.a[1], len = Math.hypot(du, dv), off = (Math.random()*2 - 1)*r.spread;
-    var a = [r.a[0] - dv/len*off, r.a[1] + du/len*off], dir = [du/len, dv/len];
-    if (Math.random() < .3) { a = [a[0] + du, a[1] + dv]; dir = [-dir[0], -dir[1]]; }                 // some vessels sail the other way
-    var g = el("g", {}, shipsG);
-    el("polygon", {points: "-7,-2.1 3.6,-2.1 7.4,0 3.6,2.1 -7,2.1", fill: PALE}, g);
-    var line = el("line", {x1: a[0], y1: a[1], x2: a[0], y2: a[1], stroke: PALE, "stroke-opacity": .38, "stroke-width": 1.2, "vector-effect": "non-scaling-stroke"}, trails);
-    ships.push({a: a, dir: dir, len: len, s: 0, speed: 12 + Math.random()*6, g: g, line: line, seen: false, ang: Math.atan2(dir[1], dir[0])*180/Math.PI});
+  label("SUBSEA CABLE", "#d66012", [770, 440], screen(90, 0, BED), "start");
+  var ROWS = 3, X0 = 452, Y0 = 512, CELL = 20, GAP = 6, rows = [];
+  el("text", {x: 480, y: 480, fill: NAVY, "text-anchor": "middle", "font-size": 13}, labels).textContent = "DETECTION PATTERN";
+  for (var c5 = 0; c5 < 5; c5++) el("text", {x: X0 + c5*(CELL + GAP) + CELL/2, y: 503, fill: CYAN, "text-anchor": "middle", "font-size": 13, "letter-spacing": 0, "font-weight": 700}, labels).textContent = String(c5 + 1);
+  for (var r3 = 0; r3 < ROWS; r3++) {
+    var y = Y0 + r3*(CELL + GAP), row = {cells: [], name: el("text", {x: X0 - 14, y: y + 15, fill: "#5c6878", "text-anchor": "end", "font-size": 13}, labels)};
+    for (var k5 = 0; k5 < 5; k5++) row.cells.push(el("rect", {x: X0 + k5*(CELL + GAP), y: y, width: CELL, height: CELL, rx: 2, fill: CYAN, "fill-opacity": 0, stroke: CYAN, "stroke-opacity": .5}, labels));
+    rows.push(row);
   }
-  function step(dt, t) {
-    routes.forEach(function (r) { if (t >= r.next) { spawn(r); r.next = t + r.every*(.7 + .6*Math.random()); } });
+
+  var sensors = [], ships = [], fading = [], pingList = [], log = [], nextId = 1, t = 0, nextSpawn = 0, order = [];
+  function setMode(name) {
+    [ranges, trails, pings, shipsG, stems, tags].forEach(clear);
+    ships = []; fading = []; pingList = []; log = []; nextId = 1; t = 0; nextSpawn = 0;
+    cap.textContent = MODES[name].caption;
+    sensors = MODES[name].sensors.map(function (c, n) {
+      var u = 10*c[0], v = -10*c[1], a = screen(u, v, BED), b = screen(u, v, TOP);
+      var stem = el("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: CYAN, "stroke-opacity": .3, "stroke-width": 1, "stroke-dasharray": "2 4"}, stems);
+      el("circle", {cx: a[0], cy: a[1], r: 3.4, fill: CYAN}, stems);
+      el("text", {x: a[0] + 8, y: a[1] + 5, fill: CYAN, "font-size": 14, "font-weight": 700, "font-family": "ui-monospace, SF Mono, Menlo, Consolas, monospace"}, stems).textContent = String(n + 1);
+      var ring = el("circle", {cx: u, cy: v, r: 15, fill: CYAN, "fill-opacity": 0, stroke: CYAN, "stroke-opacity": .45, "stroke-width": 1, "vector-effect": "non-scaling-stroke"}, ranges);
+      return {x: c[0], y: c[1], u: u, v: v, ring: ring, stem: stem, glow: 0};
+    });
+    for (var n = 0; n < 12*30; n++) { step(1/30); }                                         // start with the scene already populated
+    draw();
+  }
+  function spawn() {
+    if (!order.length) { order = LINES.map(function (_, i) { return i; }); order.sort(function () { return Math.random() - .5; }); }
+    var c = chord(LINES[order.pop()]);
+    if (Math.random() < .5) { c.x0 += c.len*c.dx; c.y0 += c.len*c.dy; c.dx = -c.dx; c.dy = -c.dy; }
+    var g = el("g", {}, shipsG);
+    el("polygon", {points: "-7,-2.1 3.6,-2.1 7.4,0 3.6,2.1 -7,2.1", fill: NAVY}, g);
+    var line = el("line", {x1: 10*c.x0, y1: -10*c.y0, x2: 10*c.x0, y2: -10*c.y0, stroke: NAVY, "stroke-opacity": .45, "stroke-width": 1.3, "vector-effect": "non-scaling-stroke"}, trails);
+    var rec = {id: nextId++, bits: [0, 0, 0, 0, 0]}; log.push(rec); if (log.length > ROWS) log.shift();
+    var tag = el("text", {fill: "#5c6878", "font-size": 11, "letter-spacing": 1, "text-anchor": "middle"}, tags); tag.textContent = pad(rec.id);
+    // for each hydrophone: where along the track the vessel is closest, and whether it is detected (the paper's sensor model)
+    var hits = sensors.map(function (h) {
+      var along = (h.x - c.x0)*c.dx + (h.y - c.y0)*c.dy, d2 = Math.pow(h.x - c.x0 - along*c.dx, 2) + Math.pow(h.y - c.y0 - along*c.dy, 2);
+      return {at: along, yes: along > 0 && along < c.len && Math.random() < .95*Math.exp(-d2/.9), done: false};
+    });
+    ships.push({c: c, s: 0, speed: 1.5 + Math.random()*.6, g: g, line: line, tag: tag, rec: rec, hits: hits, seen: false,
+                ang: Math.atan2(-c.dy, c.dx)*180/Math.PI});
+  }
+  function step(dt) {
+    t += dt;
+    if (t >= nextSpawn) { spawn(); nextSpawn = t + 2.2 + 1.6*Math.random(); }
     for (var i = ships.length - 1; i >= 0; i--) {
-      var s = ships[i]; s.s += s.speed*dt; s.u = s.a[0] + s.dir[0]*s.s; s.v = s.a[1] + s.dir[1]*s.s;
-      if (s.s > s.len + 8) { total++; if (s.seen) found++; s.g.remove(); fading.push({line: s.line, o: s.seen ? .9 : .38}); ships.splice(i, 1); }
+      var s = ships[i]; s.s += s.speed*dt;
+      s.hits.forEach(function (hit, k) { if (!hit.done && s.s >= hit.at) { hit.done = true; if (hit.yes) {
+        var h = sensors[k]; s.rec.bits[k] = 1; h.glow = 1;
+        pingList.push({age: 0, c: el("circle", {cx: h.u, cy: h.v, r: 3, fill: "none", stroke: CYAN, "stroke-width": 1.4, "vector-effect": "non-scaling-stroke"}, pings)});
+        if (!s.seen) { s.seen = true; s.line.setAttribute("stroke", CYAN); s.line.setAttribute("stroke-opacity", .95); s.g.firstChild.setAttribute("fill", CYAN); } } } });
+      if (s.s > s.c.len) { s.g.remove(); s.tag.remove(); fading.push({line: s.line, o: s.seen ? .95 : .45}); ships.splice(i, 1); }
     }
     for (var j = fading.length - 1; j >= 0; j--) { var f = fading[j]; f.o -= dt*.3; if (f.o <= 0) { f.line.remove(); fading.splice(j, 1); } }
-    sensors.forEach(function (h) {
-      var hit = false;
-      ships.forEach(function (s) { if (Math.hypot(s.u - h.u, s.v - h.v) < R) { hit = true;
-        if (!s.seen) { s.seen = true; s.line.setAttribute("stroke", CYAN); s.line.setAttribute("stroke-opacity", .9); s.g.firstChild.setAttribute("fill", CYAN); } } });
-      if (hit && !h.on) pingList.push({age: 0, c: el("circle", {cx: h.u, cy: h.v, r: 3, fill: "none", stroke: CYAN, "stroke-width": 1.4, "vector-effect": "non-scaling-stroke"}, pings)});
-      h.on = hit; h.glow += ((hit ? 1 : 0) - h.glow)*Math.min(1, dt*5);
-    });
+    sensors.forEach(function (h) { h.glow = Math.max(0, h.glow - dt*.7); });
     for (var k = pingList.length - 1; k >= 0; k--) { var p = pingList[k]; p.age += dt; if (p.age > 1.6) { p.c.remove(); pingList.splice(k, 1); } }
   }
   function draw() {
-    ships.forEach(function (s) { s.g.setAttribute("transform", "translate(" + s.u.toFixed(2) + " " + s.v.toFixed(2) + ") rotate(" + s.ang.toFixed(1) + ") scale(1.25)");
-                                 s.line.setAttribute("x2", s.u.toFixed(2)); s.line.setAttribute("y2", s.v.toFixed(2)); });
+    ships.forEach(function (s) { var u = 10*(s.c.x0 + s.s*s.c.dx), v = -10*(s.c.y0 + s.s*s.c.dy), at = screen(u, v, TOP);
+      s.g.setAttribute("transform", "translate(" + u.toFixed(2) + " " + v.toFixed(2) + ") rotate(" + s.ang.toFixed(1) + ") scale(1.15)");
+      s.line.setAttribute("x2", u.toFixed(2)); s.line.setAttribute("y2", v.toFixed(2));
+      s.tag.setAttribute("x", at[0].toFixed(1)); s.tag.setAttribute("y", (at[1] - 9).toFixed(1)); });
     fading.forEach(function (f) { f.line.setAttribute("stroke-opacity", f.o.toFixed(2)); });
-    sensors.forEach(function (h) { h.ring.setAttribute("fill-opacity", (.22*h.glow).toFixed(2)); h.ring.setAttribute("stroke-opacity", (.45 + .55*h.glow).toFixed(2));
+    sensors.forEach(function (h) { h.ring.setAttribute("fill-opacity", (.28*h.glow).toFixed(2)); h.ring.setAttribute("stroke-opacity", (.45 + .55*h.glow).toFixed(2));
                                    h.stem.setAttribute("stroke-opacity", (.3 + .6*h.glow).toFixed(2)); });
-    pingList.forEach(function (p) { var k = p.age/1.6; p.c.setAttribute("r", (3 + k*(R*1.7 - 3)).toFixed(1)); p.c.setAttribute("stroke-opacity", (.9*(1 - k)).toFixed(2)); });
-    readout.textContent = "PASSAGES " + pad(total) + "   /   DETECTED " + pad(found);
+    pingList.forEach(function (p) { var k = p.age/1.6; p.c.setAttribute("r", (3 + k*23).toFixed(1)); p.c.setAttribute("stroke-opacity", (.9*(1 - k)).toFixed(2)); });
+    rows.forEach(function (row, i) { var rec = log[i]; row.name.textContent = rec ? "PASSAGE " + pad(rec.id) : "";
+      row.cells.forEach(function (cell, k) { cell.setAttribute("fill-opacity", rec && rec.bits[k] ? .9 : 0); cell.setAttribute("stroke-opacity", rec ? .5 : .15); }); });
   }
-  var t = 0; for (var n = 0; n < 14*30; n++) { step(1/30, t); t += 1/30; }                           // start with the scene already populated
-  draw();
+  var buttons = document.querySelectorAll(".modes button");
+  Array.prototype.forEach.call(buttons, function (b) { b.addEventListener("click", function () {
+    Array.prototype.forEach.call(buttons, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); }); setMode(b.getAttribute("data-mode")); }); });
+  setMode("identify");
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;           // still picture for those who ask for it
   var last = null;
   requestAnimationFrame(function frame(now) {
     var dt = last === null ? 0 : Math.min(.05, (now - last)/1000); last = now;
-    step(dt, t); t += dt; draw(); requestAnimationFrame(frame);
+    step(dt); draw(); requestAnimationFrame(frame);
   });
 })();
 </script>
